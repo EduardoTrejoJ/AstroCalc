@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Astro5</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Astronomy Calculator</h1>
+        <h2>Eduardo Trejo-Jimenez</h2>
+    </header>
+
+    <main>
+        <div id="home-page">
+
+        <section class="intro">
+            <h2>ASTRO 5: Astronomy In The Wild Project</h2>
+
+            <p>
+                Pick a calculator to help you solve an 
+                astronomy problem!
+            </p>
+        </section>
+
+        <section class="calculator-menu">
+
+            <div class="calculator-card">
+                <img src="images/stellar.jpg" class="card-image" alt="The Sun">
+
+                <h2>Star Temperature</h2>
+                <p>
+                    Calculate the temperatures and peak wavelengths of stars
+                </p>
+                <button id="stellar-btn">Open Calculator</button>
+            </div>
+
+            <div class="calculator-card">
+                <img src="images/telescope.jpg" class="card-image" alt="Astronomical telescope">
+
+                <h2>Telescope Diffraction</h2>
+                <p>
+                    Calculate and compare the angular resolution
+                    of telescopes.
+                </p>
+                <button id="telescope-btn">Open Calculator</button>
+            </div>
+
+            <div class="calculator-card">
+                <img src="images/doppler2.jpg" class="card-image" alt="Doppler shift spectrum">
+
+                <h2>Doppler Shift</h2>
+                <p>
+                    Calculate the velocity and direction of motion
+                    of objects.
+                </p>
+                <button id="doppler-btn">Open Calculator</button>
+            </div>
+
+            <div class="calculator-card">
+                <img src="images/orbit.jpg" class="card-image" alt="Planetary orbits">
+
+                <h2>Planet Orbits</h2>
+                <p>
+                    Calculate orbital eccentricity and planetary
+                    speed
+                </p>
+                <button id="orbit-btn">Open Calculator</button>
+            </div>
+
+        
+        </section>
+
+        </div>
+
+        <!-- Star Temperature Calculator -->
+
+        <section id="stellar-page" class="calculator-page" hidden>
+
+            <button id="stellar-back-btn">Back to Home</button>
+
+            <h2 class="calculator-title">
+                Star Temperature & Peak Wavelength
+            </h2>
+
+            <p class="calculator-description">
+                Calculate and compare the temperatures and peak
+                wavelengths of stars using Wien's Law.
+            </p>
+
+            <div class="mode-buttons">
+                <button id="temperature-mode" class="active-mode">
+                    Find Temperature
+                </button>
+
+                <button id="wavelength-mode">
+                    Find Peak Wavelength
+                </button>
+            </div>
+
+            <div class="star-controls">
+                <button id="add-star-btn">+ Add Star</button>
+            </div>
+
+            <div class="star-inputs">
+
+                <div class="input-card">
+                    <h3>Star 1</h3>
+
+                    <label id="star1-label" for="star1-input">
+                        Peak Wavelength (nm)
+                    </label>
+
+                    <input type="number" id="star1-input"
+                           placeholder="Enter wavelength" step="any">
+
+                    <p id="star1-result" class="star-result"></p>
+                </div>
+
+                <div class="input-card" id="star2-card" hidden>
+
+                    <button id="remove-star-btn">Remove Star</button>
+
+                    <h3>Star 2</h3>
+
+                    <label id="star2-label" for="star2-input">
+                        Peak Wavelength (nm)
+                    </label>
+
+                    <input type="number" id="star2-input"
+                           placeholder="Enter wavelength" step="any">
+
+                    <p id="star2-result" class="star-result"></p>
+                </div>
+
+            </div>
+
+            <div class="calculation-buttons">
+                <button id="stellar-calculate-btn">
+                    Calculate Temperature
+                </button>
+
+                <button id="stellar-reset-btn">Reset</button>
+            </div>
+
+            <div id="stellar-comparison" class="comparison-result" hidden>
+            </div>
+
+           <div class="formula-box">
+    <h3>Formula Used: Wien's Law</h3>
+
+    <p>
+        Hotter stars have shorter peak wavelengths
+        while cooler stars have longer peak wavelengths.
+    </p>
+</div>
+
+        </section>
+
+<!-- Telescope Diffraction Calculator -->
+
+<section id="telescope-page" class="calculator-page" hidden>
+
+    <button id="telescope-back-btn">Back to Home</button>
+
+    <h2 class="calculator-title">
+        Telescope Diffraction
+    </h2>
+
+    <p class="calculator-description">
+        Calculate and compare the angular resolution
+        of telescopes.
+    </p>
+
+    <div class="star-controls">
+        <button id="add-telescope-btn">+ Add Telescope</button>
+    </div>
+
+    <div class="star-inputs">
+
+        <div class="input-card">
+
+            <h3>Telescope 1</h3>
+
+            <label for="diameter1">
+                Aperture Diameter (m)
+            </label>
+
+            <input type="number" id="diameter1"
+                   placeholder="Enter diameter" step="any">
+
+            <label for="wavelength1">
+                Observing Wavelength
+            </label>
+
+            <div class="wavelength-input">
+
+                <input type="number" id="wavelength1"
+                       placeholder="Enter wavelength" step="any">
+
+                <select id="wavelength-unit1">
+                    <option value="nm">nm</option>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                </select>
+
+            </div>
+
+            <p id="telescope1-result" class="star-result"></p>
+
+        </div>
+
+        <div class="input-card" id="telescope2-card" hidden>
+
+            <button id="remove-telescope-btn">
+                Remove Telescope
+            </button>
+
+            <h3>Telescope 2</h3>
+
+            <label for="diameter2">
+                Aperture Diameter (m)
+            </label>
+
+            <input type="number" id="diameter2"
+                   placeholder="Enter diameter" step="any">
+
+            <label for="wavelength2">
+                Observing Wavelength
+            </label>
+
+            <div class="wavelength-input">
+
+                <input type="number" id="wavelength2"
+                       placeholder="Enter wavelength" step="any">
+
+                <select id="wavelength-unit2">
+                    <option value="nm">nm</option>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                </select>
+
+            </div>
+
+            <p id="telescope2-result" class="star-result"></p>
+
+        </div>
+
+    </div>
+
+    <div class="calculation-buttons">
+
+        <button id="telescope-calculate-btn">
+            Calculate Diffraction
+        </button>
+
+        <button id="telescope-reset-btn">
+            Reset
+        </button>
+
+    </div>
+
+    <div id="telescope-comparison"
+         class="comparison-result" hidden>
+    </div>
+
+    <div class="formula-box">
+
+        <h3>Formula Used: Diffraction Limit</h3>
+
+        <p>
+            A smaller diffraction limit means better angular
+            resolution. You can improve it by using a telescope with
+            bigger diameter or shorter wavelengths of light
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Doppler Shift Calculator -->
+
+<section id="doppler-page" class="calculator-page" hidden>
+
+    <button id="doppler-back-btn">Back to Home</button>
+
+    <h2 class="calculator-title">
+        Doppler Shift
+    </h2>
+
+    <p class="calculator-description">
+        Calculate the velocity and direction of motion
+        of astronomical objects.
+    </p>
+
+    <div class="star-inputs">
+
+        <div class="input-card">
+
+            <label for="emitted-wavelength">
+                Emitted Wavelength (nm)
+            </label>
+
+            <input type="number" id="emitted-wavelength"
+                   placeholder="Enter emitted wavelength" step="any">
+
+            <label for="observed-wavelength">
+                Observed Wavelength (nm)
+            </label>
+
+            <input type="number" id="observed-wavelength"
+                   placeholder="Enter observed wavelength" step="any">
+
+            <p id="doppler-shift-result" class="star-result"></p>
+
+            <p id="doppler-velocity-result" class="star-result"></p>
+
+            <p id="doppler-direction"></p>
+
+
+        </div>
+
+    </div>
+
+    <div class="calculation-buttons">
+
+        <button id="doppler-calculate-btn">
+            Calculate
+        </button>
+
+        <button id="doppler-reset-btn">
+            Reset
+        </button>
+
+    </div>
+
+    <div class="formula-box">
+
+        <h3>Formula Used: Doppler Shift</h3>
+
+        <p>
+            Blueshift happens when the observed wavelengths are shorter,
+            while redshift happens when the observed wavelengths are longer.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Planet Orbits Calculator -->
+
+<section id="orbit-page" class="calculator-page" hidden>
+
+    <button id="orbit-back-btn">Back to Home</button>
+
+    <h2 class="calculator-title">
+        Planet Orbits
+    </h2>
+
+    <p class="calculator-description">
+        Calculate orbital eccentricity and compare
+        planetary orbital speeds.
+    </p>
+
+    <div class="star-inputs">
+
+        <div class="input-card">
+
+            <label for="periapsis">
+                Periapsis: Closest Distance (km)
+            </label>
+
+            <input type="number" id="periapsis"
+                   placeholder="Enter closest distance" step="any">
+
+            <label for="apoapsis">
+                Apoapsis: Farthest Distance (km)
+            </label>
+
+            <input type="number" id="apoapsis"
+                   placeholder="Enter farthest distance" step="any">
+
+            <p id="eccentricity-result" class="star-result"></p>
+
+            <p id="speed-ratio-result" class="star-result"></p>
+
+            <p id="orbit-explanation"></p>
+
+        </div>
+
+    </div>
+
+    <div class="calculation-buttons">
+
+        <button id="orbit-calculate-btn">
+            Calculate
+        </button>
+
+        <button id="orbit-reset-btn">
+            Reset
+        </button>
+
+    </div>
+
+    <div class="formula-box">
+
+        <h3>Formula Used - Kepler's Laws</h3>
+
+        <p>
+            An eccentricity of zero represents a circular orbit,
+            while higher eccentricity represents a more stretched out oval orbit.
+        </p>
+
+        <p>
+            Planets travel faster when closer to their star
+            and slower when farther away.
+        </p>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <footer>
+        
+        <p class="image-credit">
+            Background image: NASA, ESA, and D. Massari.
+            Processing: Gladys Kober.
+        </p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,445 @@
+
+/* General page styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background-color: #0b1323;
+    background-image: linear-gradient(
+        rgba(5, 10, 25, 0.75),
+        rgba(5, 10, 25, 0.85)
+    ), url("images/space.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+}
+
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: rgba(10, 20, 40, 0.8);
+    border-bottom: 1px solid #3b4d6b;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0;
+}
+
+header p {
+    color: #c5d3e8;
+    margin-bottom: 0;
+}
+
+
+/* Main content */
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    font-size: 28px;
+}
+
+.intro p {
+    color: #d3dbea;
+    line-height: 1.6;
+}
+
+
+/* Calculator menu */
+
+.calculator-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.calculator-card {
+    background-color: rgba(18, 30, 52, 0.92);
+    border: 1px solid #405675;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+
+    transition: background-color 0.2s;
+}
+
+.calculator-card:hover {
+    background-color: #1e3354;
+}
+
+.card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.calculator-card h2 {
+    font-size: 22px;
+}
+
+.calculator-card p {
+    color: #c5d3e8;
+    line-height: 1.5;
+    min-height: 48px;
+}
+
+
+/* Calculator buttons */
+
+button {
+    background-color: #315d96;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #477bbd;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #b7c4d8;
+    font-size: 14px;
+}
+
+.image-credit {
+    font-size: 11px;
+    color: #9baac0;
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 650px) {
+    .calculator-menu {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+}
+
+
+/* Star Temperature Calculator */
+
+[hidden] {
+    display: none !important;
+}
+
+.stellar-background {
+    background-image: linear-gradient(
+        rgba(5, 10, 25, 0.70),
+        rgba(5, 10, 25, 0.85)
+    ), url("images/stellar.jpg");
+}
+
+.calculator-page {
+    max-width: 850px;
+    margin: auto;
+}
+
+.calculator-title {
+    text-align: center;
+    font-size: 30px;
+}
+
+.calculator-description {
+    text-align: center;
+    color: #d3dbea;
+    line-height: 1.6;
+}
+
+
+/* Calculation mode buttons */
+
+.mode-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.mode-buttons button {
+    background-color: #243550;
+    border: 1px solid #405675;
+}
+
+.mode-buttons .active-mode {
+    background-color: #477bbd;
+}
+
+
+/* Add and remove star buttons */
+
+.star-controls {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+#remove-star-btn {
+    background-color: #914747;
+    font-size: 12px;
+    float: right;
+    padding: 8px 10px;
+}
+
+#remove-star-btn:hover {
+    background-color: #b95757;
+}
+
+
+/* Star input cards */
+
+.star-inputs {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.input-card {
+    flex: 1;
+    min-width: 230px;
+    padding: 25px;
+
+    background-color: rgba(18, 30, 52, 0.92);
+    border: 1px solid #405675;
+    border-radius: 12px;
+}
+
+.input-card h3 {
+    margin-top: 0;
+}
+
+.input-card label {
+    display: block;
+    margin-bottom: 10px;
+    color: #d3dbea;
+}
+
+.input-card input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #405675;
+    font-size: 16px;
+}
+
+.star-result {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+
+/* Calculate and reset buttons */
+
+.calculation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+#stellar-reset-btn {
+    background-color: #455064;
+}
+
+
+/* Results and formula */
+
+.comparison-result {
+    background-color: rgba(18, 30, 52, 0.95);
+    border: 1px solid #405675;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.formula-box {
+    background-color: rgba(18, 30, 52, 0.85);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+
+.formula-box p {
+    color: #d3dbea;
+}
+
+
+/* Telescope Diffraction Calculator */
+
+.telescope-background {
+    background-image: linear-gradient(
+        rgba(5, 10, 25, 0.70),
+        rgba(5, 10, 25, 0.85)
+    ), url("images/telescope.jpg");
+}
+
+
+/* Wavelength input and unit dropdown */
+
+.wavelength-input {
+    display: flex;
+    gap: 10px;
+}
+
+.wavelength-input input {
+    flex: 1;
+    min-width: 0;
+}
+
+.wavelength-input select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #405675;
+    font-size: 16px;
+    background-color: white;
+    color: black;
+}
+
+
+/* Spacing between input boxes */
+
+#telescope-page .input-card label {
+    margin-top: 18px;
+}
+
+
+/* Remove telescope button */
+
+#remove-telescope-btn {
+    background-color: #914747;
+    font-size: 12px;
+    float: right;
+    padding: 8px 10px;
+}
+
+#remove-telescope-btn:hover {
+    background-color: #b95757;
+}
+
+
+/* Reset button */
+
+#telescope-reset-btn {
+    background-color: #455064;
+}
+
+
+/* Doppler Shift Calculator */
+
+.doppler-background {
+    background-image: linear-gradient(
+        rgba(5, 10, 25, 0.75),
+        rgba(5, 10, 25, 0.85)
+    ), url("images/doppler2.jpg");
+}
+
+
+/* Spacing between input boxes */
+
+#doppler-page .input-card label {
+    margin-top: 18px;
+}
+
+
+/* Direction of motion */
+
+#doppler-direction {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.redshift {
+    color: #ff7777;
+}
+
+.blueshift {
+    color: #70adff;
+}
+
+.no-shift {
+    color: white;
+}
+
+
+
+/* Reset button */
+
+#doppler-reset-btn {
+    background-color: #455064;
+}
+
+
+
+/* Planet Orbits Calculator */
+
+.orbit-background {
+    background-image: linear-gradient(
+        rgba(5, 10, 25, 0.75),
+        rgba(5, 10, 25, 0.85)
+    ), url("images/orbit.jpg");
+}
+
+
+/* Spacing between input boxes */
+
+#orbit-page .input-card label {
+    margin-top: 18px;
+}
+
+
+/* Orbit explanation */
+
+#orbit-explanation {
+    font-size: 16px;
+    color: #d3dbea;
+    line-height: 1.5;
+}
+
+
+/* Reset button */
+
+#orbit-reset-btn {
+    background-color: #455064;
+}
